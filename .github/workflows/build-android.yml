@@ -35,11 +35,16 @@ jobs:
           cp icon-192.png www/
           cp icon-512.png www/
 
-      - name: Install Capacitor & Add Android
+      - name: Install Capacitor & Native Plugins
         run: |
           npm install
           npx cap add android
           npx cap sync android
+
+      - name: Add Notification & Storage Permissions to AndroidManifest
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />\n    <uses-permission android:name="android.permission.VIBRATE" />|' "$MANIFEST"
 
       - name: Set Android Launcher Icons
         run: |
@@ -59,7 +64,7 @@ jobs:
       - name: Upload APK & AAB
         uses: actions/upload-artifact@v4
         with:
-          name: Daily-Wish-1000-Exact-UI-Builds
+          name: Daily-Wish-Fixed-Share-Notif-Builds
           path: |
             android/app/build/outputs/apk/debug/app-debug.apk
             android/app/build/outputs/bundle/release/app-release.aab
