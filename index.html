@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Wish — A Quiet Daily Note</title>
+    <meta name="description" content="A calm, ad-free daily wish in English and Tamil with shareable vintage postage stamps.">
+
+    <meta name="theme-color" content="#FBF8F1">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Daily Wish">
+
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+    <link rel="apple-touch-icon" href="./icon-512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600&family=Noto+Serif+Tamil:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+    <style>
+        .font-serifEn { font-family: "Playfair Display", "Noto Serif Tamil", Georgia, serif; }
+        .font-serifTa { font-family: "Noto Serif Tamil", "Playfair Display", serif; }
+        .font-sansEn { font-family: "Inter", "Noto Sans Tamil", sans-serif; }
+        .font-sansTa { font-family: "Noto Sans Tamil", "Inter", sans-serif; }
+
+        .h-\[100dvh\] { height: 100vh; height: 100dvh; }
+        .min-h-0 { min-height: 0px; }
+
+        .bg-cream { background-color: #FBF8F1; }
+        .bg-creamCard { background-color: #F5EFE2; }
+        .bg-creamCard\/95 { background-color: rgba(245, 239, 226, 0.95); }
+        .bg-creamCard\/90 { background-color: rgba(245, 239, 226, 0.90); }
+        .bg-creamCard\/80 { background-color: rgba(245, 239, 226, 0.80); }
+        .bg-creamCard\/75 { background-color: rgba(245, 239, 226, 0.75); }
+        .bg-sandHighlight { background-color: #EFE4D2; }
+        .bg-sandHighlight\/85 { background-color: rgba(239, 228, 210, 0.85); }
+        .bg-sandHighlight\/80 { background-color: rgba(239, 228, 210, 0.80); }
+        .bg-matte { background-color: #E6DDD0; }
+        @media (min-width: 640px) {
+            .sm\:bg-matte { background-color: #E6DDD0; }
+        }
+        .bg-espresso { background-color: #2A211C; }
+        .bg-espresso\/95 { background-color: rgba(42, 33, 28, 0.95); }
+        .bg-espresso\/40 { background-color: rgba(42, 33, 28, 0.40); }
+        .bg-terracotta { background-color: #B88652; }
+        .bg-terracotta\/10 { background-color: rgba(184, 134, 82, 0.10); }
+        .bg-terracotta\/65 { background-color: rgba(184, 134, 82, 0.65); }
+        .bg-terracotta\/45 { background-color: rgba(184, 134, 82, 0.45); }
+        .bg-terracotta\/35 { background-color: rgba(184, 134, 82, 0.35); }
+        .bg-terracottaDark { background-color: #9A6C3E; }
+
+        .hover\:bg-creamCard\/90:hover { background-color: rgba(245, 239, 226, 0.90); }
+        .hover\:bg-sandHighlight\/70:hover { background-color: rgba(239, 228, 210, 0.70); }
+        .hover\:bg-sandHighlight\/60:hover { background-color: rgba(239, 228, 210, 0.60); }
+        .hover\:bg-sandHighlight\/50:hover { background-color: rgba(239, 228, 210, 0.50); }
+        .hover\:bg-sandHighlight\/45:hover { background-color: rgba(239, 228, 210, 0.45); }
+
+        .text-espresso { color: #2A211C; }
+        .hover\:text-espresso:hover { color: #2A211C; }
+        .text-cream { color: #FBF8F1; }
+        .text-cream\/95 { color: rgba(251, 248, 241, 0.95); }
+        .group:hover .group-hover\:text-cream { color: #FBF8F1; }
+        .text-taupe { color: #7D6E63; }
+        .text-taupe\/85 { color: rgba(125, 110, 99, 0.85); }
+        .text-taupe\/80 { color: rgba(125, 110, 99, 0.80); }
+        .text-taupe\/75 { color: rgba(125, 110, 99, 0.75); }
+        .placeholder\:text-taupe\/55::placeholder { color: rgba(125, 110, 99, 0.55); }
+        .text-terracotta { color: #B88652; }
+        .text-terracotta\/75 { color: rgba(184, 134, 82, 0.75); }
+        .text-terracotta\/25 { color: rgba(184, 134, 82, 0.25); }
+        .text-terracottaDark { color: #9A6C3E; }
+        .text-terracottaDark\/90 { color: rgba(154, 108, 62, 0.90); }
+        .text-sandHighlight { color: #EFE4D2; }
+        .text-sandHighlight\/75 { color: rgba(239, 228, 210, 0.75); }
+
+        .border-borderSoft { border-color: #E2D6C3; }
+        .border-borderSoft\/90 { border-color: rgba(226, 214, 195, 0.90); }
+        .border-borderSoft\/80 { border-color: rgba(226, 214, 195, 0.80); }
+        .border-espresso { border-color: #2A211C; }
+        .border-terracotta { border-color: #B88652; }
+        .border-terracotta\/60 { border-color: rgba(184, 134, 82, 0.60); }
+        .border-terracotta\/45 { border-color: rgba(184, 134, 82, 0.45); }
+        .border-terracotta\/40 { border-color: rgba(184, 134, 82, 0.40); }
+        .border-terracotta\/35 { border-color: rgba(184, 134, 82, 0.35); }
+        .border-terracotta\/30 { border-color: rgba(184, 134, 82, 0.30); }
+        .border-terracotta\/25 { border-color: rgba(184, 134, 82, 0.25); }
+        .border-terracotta\/15 { border-color: rgba(184, 134, 82, 0.15); }
+        .hover\:border-terracotta:hover { border-color: #B88652; }
+        .hover\:border-terracotta\/60:hover { border-color: rgba(184, 134, 82, 0.60); }
+        .hover\:border-terracotta\/50:hover { border-color: rgba(184, 134, 82, 0.50); }
+        .focus\:border-terracotta:focus { border-color: #B88652; }
+
+        .ring-creamCard { --tw-ring-color: #F5EFE2; }
+        .focus\:ring-terracotta:focus { --tw-ring-color: #B88652; }
+        .focus\:ring-terracotta\/20:focus { --tw-ring-color: rgba(184, 134, 82, 0.20); }
+        .focus\:ring-offset-cream:focus { --tw-ring-offset-color: #FBF8F1; }
+        .to-terracotta\/45 { --tw-gradient-to: rgba(184, 134, 82, 0.45); }
+        .selection\:bg-sandHighlight::selection,
+        .selection\:bg-sandHighlight *::selection { background-color: #EFE4D2; }
+
+        .paper-grain {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+        }
+
+        .wish-highlight-box {
+            background: linear-gradient(145deg, rgba(246, 236, 220, 0.72) 0%, rgba(252, 249, 242, 0.94) 55%, rgba(239, 228, 210, 0.65) 100%);
+            box-shadow:
+                0 18px 42px -14px rgba(42, 33, 28, 0.12),
+                0 4px 12px -4px rgba(184, 134, 82, 0.10),
+                inset 0 1px 0 rgba(255, 255, 255, 0.85);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+
+        .wish-highlight-box:active {
+            transform: scale(0.992);
+        }
+
+        .wish-reveal-pulse {
+            transform: scale(1.02);
+            box-shadow: 0 22px 48px -10px rgba(184, 134, 82, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        @keyframes gentleEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(10px) scale(0.985);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .entrance-reveal {
+            animation: gentleEntrance 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .fade-transition {
+            transition: opacity 0.28s ease, transform 0.28s ease;
+        }
+        .fade-out {
+            opacity: 0;
+            transform: translateY(5px);
+        }
+        .fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .modal-backdrop {
+            transition: opacity 0.25s ease;
+        }
+        .modal-sheet {
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        }
+
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .thin-scroll::-webkit-scrollbar {
+            width: 3px;
+        }
+        .thin-scroll::-webkit-scrollbar-thumb {
+            background-color: rgba(184, 134, 82, 0.30);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-cream sm:bg-matte text-espresso h-[100dvh] sm:min-h-screen overflow-hidden flex items-center justify-center sm:py-6 sm:px-4 antialiased selection:bg-sandHighlight">
+
+    <div id="assetExporterOverlay" class="hidden fixed inset-0 z-50 bg-cream overflow-y-auto p-6 flex flex-col items-center justify-center">
+        <div class="w-full max-w-md bg-creamCard border border-borderSoft rounded-3xl p-6 shadow-xl text-center">
+            <div class="w-12 h-12 rounded-2xl bg-cream border border-terracotta/40 flex items-center justify-center mx-auto mb-3 text-terracottaDark text-xl">✦</div>
+            <h1 class="font-serifEn text-xl font-semibold text-espresso mb-1">Daily Wish — Exact Store Files</h1>
+            <p class="text-xs text-taupe mb-5 leading-relaxed">
+                Download these exact files and put them in the <strong>same folder</strong> as <code>index.html</code> before uploading to Netlify:
+            </p>
+
+            <div class="space-y-2.5 mb-5">
+                <button id="btnDownloadManifest" type="button"
+                    class="w-full py-3 px-4 rounded-xl bg-terracottaDark text-cream text-xs font-semibold hover:opacity-95 active:scale-[0.98] transition-all">
+                    1. Download manifest.json
+                </button>
+                <button id="btnDownloadSw" type="button"
+                    class="w-full py-3 px-4 rounded-xl bg-terracottaDark text-cream text-xs font-semibold hover:opacity-95 active:scale-[0.98] transition-all">
+                    2. Download sw.js (Offline Worker)
+                </button>
+                <button id="btnDownloadIcon512" type="button"
+                    class="w-full py-3 px-4 rounded-xl bg-espresso text-cream text-xs font-semibold hover:bg-[#3A2E27] active:scale-[0.98] transition-all">
+                    3. Download icon-512.png (512 × 512)
+                </button>
+                <button id="btnDownloadIcon192" type="button"
+                    class="w-full py-3 px-4 rounded-xl bg-espresso text-cream text-xs font-semibold hover:bg-[#3A2E27] active:scale-[0.98] transition-all">
+                    4. Download icon-192.png (192 × 192)
+                </button>
+                <button id="btnDownloadBanner" type="button"
+                    class="w-full py-3 px-4 rounded-xl bg-cream text-espresso border border-borderSoft text-xs font-semibold hover:bg-sandHighlight/60 active:scale-[0.98] transition-all">
+                    5. Download banner-1024x500.png (App Store Banner)
+                </button>
+            </div>
+
+            <a href="./index.html" class="inline-block text-xs font-medium text-taupe underline hover:text-espresso">
+                ← Back to Daily Wish App
+            </a>
+        </div>
+    </div>
+
+    <main id="appFrame" class="relative w-full h-[100dvh] sm:w-[395px] sm:h-[800px] sm:max-h-[92vh] bg-cream sm:rounded-[2.5rem] sm:shadow-[0_28px_70px_-18px_rgba(42,33,28,0.22)] sm:border-[6px] sm:border-[#DDD2C2] overflow-hidden flex flex-col justify-between paper-grain">
+
+        <div class="pointer-events-none absolute top-0 inset-x-0 h-44 bg-gradient-to-b from-[#F2E9DA]/65 to-transparent"></div>
+
+        <div id="notifBanner" class="hidden pointer-events-none opacity-0 -translate-y-4 transition-all duration-300 absolute top-3 inset-x-3 z-50">
+            <button id="notifBannerBtn" type="button"
+                class="w-full text-left bg-espresso/95 hover:bg-espresso text-cream rounded-2xl p-3.5 shadow-xl border border-terracotta/35 backdrop-blur-md active:scale-[0.99] transition-all">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                    <div class="flex items-center gap-2">
+                        <span class="w-4 h-4 rounded-md bg-cream flex items-center justify-center text-[10px] text-terracottaDark font-bold">✦</span>
+                        <span class="text-[11px] font-semibold tracking-wider uppercase text-sandHighlight">Daily Wish</span>
+                    </div>
+                    <span id="notifBannerTime" class="text-[11px] text-sandHighlight/75 font-medium">9:00 AM</span>
+                </div>
+                <p id="notifBannerText" class="text-xs leading-snug text-cream/95">
+                    A quiet wish is waiting for you today. Tap to open and read your note ✦
+                </p>
+            </button>
+        </div>
+
+        <header class="relative z-20 flex-shrink-0 flex items-center justify-between px-6 pt-4 sm:pt-6 pb-1.5">
+            <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-sandHighlight/85 border border-terracotta/35 flex items-center justify-center shadow-xs" aria-hidden="true">
+                    <svg class="w-3.5 h-3.5 text-terracottaDark" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"/>
+                    </svg>
+                </span>
+                <span id="headerBrandTitle" class="font-serifEn text-[17px] font-semibold tracking-wide text-espresso">Daily Wish</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button id="bellBtn" type="button" aria-label="Morning notification settings"
+                    class="relative w-9 h-9 rounded-full bg-creamCard border border-borderSoft flex items-center justify-center text-taupe hover:text-espresso hover:border-terracotta/50 active:scale-95 transition-all focus:outline-none">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span id="bellActiveDot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-terracotta ring-2 ring-creamCard"></span>
+                </button>
+
+                <div role="group" aria-label="Language switcher" class="inline-flex items-center bg-creamCard border border-borderSoft rounded-full p-1 shadow-inner">
+                    <button id="btnLangEn" type="button"
+                        class="px-3 py-1.5 rounded-full text-xs font-medium font-sansEn transition-all duration-200 focus:outline-none">
+                        EN
+                    </button>
+                    <button id="btnLangTa" type="button"
+                        class="px-3 py-1.5 rounded-full text-xs font-medium font-sansTa transition-all duration-200 focus:outline-none">
+                        தமிழ்
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <section class="relative z-10 flex-1 min-h-0 overflow-y-auto thin-scroll flex flex-col items-center justify-center px-6 py-2">
+            <div class="pointer-events-none absolute w-64 h-64 rounded-full bg-terracotta/10 blur-3xl"></div>
+
+            <div id="wishContentWrapper" class="entrance-reveal fade-transition fade-in relative w-full max-w-[342px] my-auto flex flex-col items-center text-center">
+
+                <p id="greetingEyebrow" class="text-[11px] font-semibold tracking-[0.18em] uppercase text-terracottaDark/90 mb-1.5 font-sansEn">
+                    GOOD MORNING
+                </p>
+
+                <div id="datePillWrap" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-creamCard/95 border border-borderSoft/90 shadow-2xs mb-5">
+                    <svg class="w-3.5 h-3.5 text-terracotta flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    <time id="dateDisplay" class="text-xs font-medium tracking-wide text-taupe font-sansEn">
+                        Loading date...
+                    </time>
+                </div>
+
+                <div id="wishHighlightBox" role="button" tabindex="0" aria-label="Today's wish card"
+                    class="wish-highlight-box cursor-pointer relative w-full rounded-[1.85rem] border border-terracotta/35 px-6 py-7">
+                    <div class="pointer-events-none absolute inset-2.5 rounded-[1.35rem] border border-terracotta/15"></div>
+
+                    <span class="pointer-events-none absolute top-4 left-4 w-1 h-1 rounded-full bg-terracotta/45"></span>
+                    <span class="pointer-events-none absolute top-4 right-4 w-1 h-1 rounded-full bg-terracotta/45"></span>
+                    <span class="pointer-events-none absolute bottom-4 left-4 w-1 h-1 rounded-full bg-terracotta/45"></span>
+                    <span class="pointer-events-none absolute bottom-4 right-4 w-1 h-1 rounded-full bg-terracotta/45"></span>
+
+                    <div id="wishTopBar" class="w-10 h-1 rounded-full bg-terracotta/65 mx-auto mb-4"></div>
+
+                    <span class="pointer-events-none select-none font-serifEn text-5xl text-terracotta/25 leading-none block -mb-3" aria-hidden="true">“</span>
+
+                    <blockquote id="wishDisplay" class="relative z-10 text-espresso font-medium font-serifEn text-[23px] leading-[1.55]">
+                        May today unfold gently for you, bringing quiet moments of peace and reasons to smile.
+                    </blockquote>
+
+                    <div id="wishStarDivider" class="flex items-center justify-center gap-2.5 mt-5">
+                        <span class="h-px w-9 bg-gradient-to-r from-transparent to-terracotta/45"></span>
+                        <svg class="w-2.5 h-2.5 text-terracotta/75" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"/>
+                        </svg>
+                        <span class="h-px w-9 bg-gradient-to-l from-transparent to-terracotta/45"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="relative z-10 flex-shrink-0 px-6 pb-5 sm:pb-7 pt-2 flex flex-col items-center gap-2">
+            <button id="shareBtn" type="button"
+                class="group w-full max-w-[280px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-espresso text-cream text-sm font-medium shadow-[0_12px_28px_-8px_rgba(42,33,28,0.36)] hover:bg-[#3A2E27] active:scale-[0.98] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-terracotta focus:ring-offset-2 focus:ring-offset-cream">
+                <svg class="w-4 h-4 text-sandHighlight group-hover:text-cream transition-colors flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"></path>
+                    <polyline points="16 6 12 2 8 6"></polyline>
+                    <line x1="12" y1="2" x2="12" y2="15"></line>
+                </svg>
+                <span id="shareBtnLabel">Share Today's Wish</span>
+            </button>
+
+            <button id="supportTriggerBtn" type="button"
+                class="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-medium text-taupe/85 hover:text-espresso hover:bg-creamCard/90 active:scale-[0.97] transition-all duration-200 focus:outline-none">
+                <svg class="w-3.5 h-3.5 text-terracotta flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+                <span id="supportBtnLabel">Support Daily Wish</span>
+            </button>
+        </footer>
+
+        <div id="reminderModal" class="hidden absolute inset-0 z-30 flex items-end justify-center">
+            <div id="reminderBackdrop" class="modal-backdrop opacity-0 absolute inset-0 bg-espresso/40 backdrop-blur-[2px]"></div>
+
+            <div id="reminderSheet" class="modal-sheet translate-y-full opacity-0 relative z-10 w-full max-h-[90%] overflow-y-auto thin-scroll bg-cream rounded-t-[2rem] border-t border-borderSoft shadow-2xl px-5 pt-3.5 pb-6">
+                <div class="w-10 h-1 rounded-full bg-terracotta/35 mx-auto mb-3.5"></div>
+
+                <div class="flex items-center justify-between mb-3 px-1">
+                    <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-full bg-sandHighlight/80 border border-terracotta/25 flex items-center justify-center text-terracottaDark text-xs">🔔</span>
+                        <h2 id="reminderModalTitle" class="text-sm font-semibold text-espresso">Morning Reminder</h2>
+                    </div>
+                    <button id="closeReminderBtn" type="button" aria-label="Close reminder modal"
+                        class="p-2 -mr-2 text-taupe hover:text-espresso rounded-full transition-colors">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <p id="reminderSubtitle" class="text-xs leading-relaxed text-taupe px-1 mb-4">
+                    If you don't pick a custom time, you'll automatically get a gentle reminder at 9:00 AM inviting you inside to read your wish.
+                </p>
+
+                <div class="flex items-center justify-between p-4 rounded-2xl bg-creamCard border border-borderSoft mb-4">
+                    <div>
+                        <p id="reminderToggleTitle" class="text-sm font-medium text-espresso">Daily Morning Wish</p>
+                        <p id="reminderToggleStatus" class="text-[11px] text-taupe mt-0.5">Scheduled for 9:00 AM</p>
+                    </div>
+                    <button id="reminderSwitchBtn" type="button" role="switch" aria-checked="true"
+                        class="relative inline-flex h-7 w-12 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-espresso transition-colors duration-200 ease-in-out focus:outline-none">
+                        <span id="reminderSwitchKnob" class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-cream shadow ring-0 transition duration-200 ease-in-out translate-x-5"></span>
+                    </button>
+                </div>
+
+                <div id="reminderTimeSection" class="mb-4 transition-opacity duration-200">
+                    <label id="reminderTimeLabel" class="block text-xs font-medium text-taupe mb-2 px-1">
+                        Choose Morning Time (Default: 9:00 AM)
+                    </label>
+                    <div class="grid grid-cols-2 gap-2 mb-2.5">
+                        <button type="button" data-time="06:30"
+                            class="time-preset-btn py-2.5 px-3 rounded-xl border text-xs font-medium transition-all">
+                            6:30 AM
+                        </button>
+                        <button type="button" data-time="07:30"
+                            class="time-preset-btn py-2.5 px-3 rounded-xl border text-xs font-medium transition-all">
+                            7:30 AM
+                        </button>
+                        <button type="button" data-time="08:30"
+                            class="time-preset-btn py-2.5 px-3 rounded-xl border text-xs font-medium transition-all">
+                            8:30 AM
+                        </button>
+                        <button type="button" data-time="09:00"
+                            class="time-preset-btn py-2.5 px-3 rounded-xl border text-xs font-medium transition-all">
+                            9:00 AM
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between px-3.5 py-2 rounded-xl bg-creamCard/75 border border-borderSoft">
+                        <label for="customReminderTimeInput" id="customTimeLabel" class="text-xs text-taupe font-medium">Custom Time</label>
+                        <input id="customReminderTimeInput" type="time" value="09:00"
+                            class="bg-transparent text-xs font-semibold text-espresso focus:outline-none cursor-pointer" />
+                    </div>
+                </div>
+
+                <button id="testNotifBtn" type="button"
+                    class="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-espresso text-cream text-xs font-medium hover:bg-[#3A2E27] active:scale-[0.98] transition-all shadow-sm mb-3">
+                    <svg class="w-4 h-4 text-sandHighlight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span id="testNotifBtnLabel">Preview Morning Notification</span>
+                </button>
+
+                <p id="reminderOfflineNote" class="text-[11px] text-center text-taupe/75 px-2 leading-relaxed">
+                    Your actual wish stays hidden until you open the app—and works 100% offline.
+                </p>
+            </div>
+        </div>
+
+        <div id="shareModal" class="hidden absolute inset-0 z-30 flex items-end justify-center">
+            <div id="shareBackdrop" class="modal-backdrop opacity-0 absolute inset-0 bg-espresso/40 backdrop-blur-[2px]"></div>
+
+            <div id="shareSheet" class="modal-sheet translate-y-full opacity-0 relative z-10 w-full max-h-[92%] overflow-y-auto thin-scroll bg-cream rounded-t-[2rem] border-t border-borderSoft shadow-2xl px-5 pt-3.5 pb-6">
+                <div class="w-10 h-1 rounded-full bg-terracotta/35 mx-auto mb-3.5"></div>
+
+                <div class="flex items-center justify-between mb-3.5 px-1">
+                    <h2 id="modalTitle" class="text-sm font-semibold text-espresso">Share Stamp Card</h2>
+                    <button id="closeShareBtn" type="button" aria-label="Close modal"
+                        class="p-2 -mr-2 text-taupe hover:text-espresso rounded-full transition-colors">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="w-full flex justify-center mb-4">
+                    <div class="w-full max-w-[292px] aspect-[4/5] rounded-2xl overflow-hidden shadow-lg border border-borderSoft bg-matte flex items-center justify-center">
+                        <canvas id="stampCanvas" width="1080" height="1350" class="w-full h-full object-contain block"></canvas>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label id="nameInputLabel" for="userNameInput" class="block text-xs font-medium text-taupe mb-1.5 px-1">
+                        Your Name (appears on stamp)
+                    </label>
+                    <div class="relative">
+                        <input id="userNameInput" type="text" maxlength="32" autocomplete="name"
+                            placeholder="e.g. Karthik"
+                            class="w-full px-4 py-3 rounded-xl bg-creamCard/80 border border-borderSoft text-sm text-espresso placeholder:text-taupe/55 focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/20 transition-all" />
+                        <button id="clearNameBtn" type="button" aria-label="Clear name"
+                            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-taupe hover:text-espresso rounded-full">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <button id="shareStampBtn" type="button"
+                    class="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-espresso text-cream text-xs sm:text-[13px] font-medium hover:bg-[#3A2E27] active:scale-[0.98] transition-all shadow-sm mb-2.5">
+                    <svg class="w-4 h-4 text-sandHighlight flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="18" cy="5" r="3"></circle>
+                        <circle cx="6" cy="12" r="3"></circle>
+                        <circle cx="18" cy="19" r="3"></circle>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                    </svg>
+                    <span id="shareStampLabel">Share Stamp Image</span>
+                </button>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button id="downloadStampBtn" type="button"
+                        class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-creamCard text-espresso border border-borderSoft text-xs font-medium hover:bg-sandHighlight/70 active:scale-[0.98] transition-all">
+                        <svg class="w-3.5 h-3.5 text-terracottaDark flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span id="downloadStampLabel">Download Stamp</span>
+                    </button>
+
+                    <button id="copyTextBtn" type="button"
+                        class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-creamCard text-espresso border border-borderSoft text-xs font-medium hover:bg-sandHighlight/70 active:scale-[0.98] transition-all">
+                        <svg class="w-3.5 h-3.5 text-terracottaDark flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        <span id="copyTextLabel">Copy Text</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="supportModal" class="hidden absolute inset-0 z-30 flex items-end justify-center">
+            <div id="supportBackdrop" class="modal-backdrop opacity-0 absolute inset-0 bg-espresso/40 backdrop-blur-[2px]"></div>
+
+            <div id="supportSheet" class="modal-sheet translate-y-full opacity-0 relative z-10 w-full max-h-[90%] overflow-y-auto thin-scroll bg-cream rounded-t-[2rem] border-t border-borderSoft shadow-2xl px-5 pt-3.5 pb-6">
+                <div class="w-10 h-1 rounded-full bg-terracotta/35 mx-auto mb-3.5"></div>
+
+                <div id="supportTiersView">
+                    <div class="flex items-center justify-between mb-3 px-1">
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-full bg-sandHighlight/80 border border-terracotta/25 flex items-center justify-center text-terracottaDark text-xs">♡</span>
+                            <h2 id="supportModalTitle" class="text-sm font-semibold text-espresso">Support Daily Wish</h2>
+                        </div>
+                        <button id="closeSupportBtn" type="button" aria-label="Close support modal"
+                            class="p-2 -mr-2 text-taupe hover:text-espresso rounded-full transition-colors">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <p id="supportIntroNote" class="text-xs leading-relaxed text-taupe px-1 mb-4">
+                        Daily Wish is kept calm and completely ad-free. If a quiet morning note brightens your day, you can leave a small tip to support its journey.
+                    </p>
+
+                    <div class="space-y-2.5 mb-4">
+                        <button type="button" data-tier="tea"
+                            class="support-tier-btn w-full flex items-center justify-between p-3.5 rounded-2xl bg-creamCard/90 border border-borderSoft hover:border-terracotta/60 hover:bg-sandHighlight/45 active:scale-[0.99] transition-all text-left">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-xl bg-cream border border-borderSoft/80 flex items-center justify-center text-lg flex-shrink-0" aria-hidden="true">🍵</span>
+                                <div>
+                                    <p id="tierTeaTitle" class="text-sm font-medium text-espresso">A Cup of Tea</p>
+                                    <p id="tierTeaSub" class="text-[11px] text-taupe">A warm little thank-you</p>
+                                </div>
+                            </div>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-espresso text-cream text-xs font-semibold tracking-wide">₹29</span>
+                        </button>
+
+                        <button type="button" data-tier="coffee"
+                            class="support-tier-btn w-full flex items-center justify-between p-3.5 rounded-2xl bg-creamCard/90 border border-terracotta/45 hover:border-terracotta hover:bg-sandHighlight/50 active:scale-[0.99] transition-all text-left shadow-sm">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-xl bg-cream border border-terracotta/30 flex items-center justify-center text-lg flex-shrink-0" aria-hidden="true">☕</span>
+                                <div>
+                                    <p id="tierCoffeeTitle" class="text-sm font-medium text-espresso">A Cup of Coffee</p>
+                                    <p id="tierCoffeeSub" class="text-[11px] text-taupe">Helps keep the app ad-free</p>
+                                </div>
+                            </div>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-terracottaDark text-cream text-xs font-semibold tracking-wide">₹49</span>
+                        </button>
+
+                        <button type="button" data-tier="special"
+                            class="support-tier-btn w-full flex items-center justify-between p-3.5 rounded-2xl bg-creamCard/90 border border-borderSoft hover:border-terracotta/60 hover:bg-sandHighlight/45 active:scale-[0.99] transition-all text-left">
+                            <div class="flex items-center gap-3">
+                                <span class="w-10 h-10 rounded-xl bg-cream border border-borderSoft/80 flex items-center justify-center text-lg flex-shrink-0" aria-hidden="true">✨</span>
+                                <div>
+                                    <p id="tierSpecialTitle" class="text-sm font-medium text-espresso">Special Support</p>
+                                    <p id="tierSpecialSub" class="text-[11px] text-taupe">Generous boost for future updates</p>
+                                </div>
+                            </div>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-espresso text-cream text-xs font-semibold tracking-wide">₹99</span>
+                        </button>
+                    </div>
+
+                    <p id="supportPlayFootnote" class="text-[11px] text-center text-taupe/75 px-2 leading-relaxed">
+                        100% voluntary reader support via UPI (GPay, PhonePe, Paytm).
+                    </p>
+                </div>
+
+                <div id="playBillingView" class="hidden">
+                    <div class="flex items-center justify-between mb-3.5 px-1">
+                        <div class="flex items-center gap-2">
+                            <span class="w-5 h-5 rounded-md bg-sandHighlight border border-terracotta/40 flex items-center justify-center text-[11px] text-terracottaDark font-bold">₹</span>
+                            <span id="paymentSheetHeader" class="text-xs font-semibold tracking-wide text-taupe uppercase">UPI Support</span>
+                        </div>
+                        <button type="button" id="playBackBtn"
+                            class="text-xs font-medium text-taupe hover:text-espresso px-2 py-1 rounded-lg transition-colors">
+                            Back
+                        </button>
+                    </div>
+
+                    <div class="rounded-2xl bg-creamCard border border-borderSoft p-4 mb-3.5">
+                        <div class="flex items-center justify-between gap-3 pb-3 border-b border-borderSoft/80">
+                            <div class="flex items-center gap-3">
+                                <span id="selectedTierIcon" class="w-10 h-10 rounded-xl bg-cream border border-borderSoft flex items-center justify-center text-lg">☕</span>
+                                <div>
+                                    <p id="selectedTierName" class="text-sm font-semibold text-espresso">A Cup of Coffee</p>
+                                    <p class="text-[11px] text-taupe">Daily Wish • One-time tip</p>
+                                </div>
+                            </div>
+                            <span id="selectedTierPrice" class="text-base font-semibold text-espresso">₹49</span>
+                        </div>
+
+                        <div class="pt-3 pb-3 border-b border-borderSoft/80 flex flex-col items-center">
+                            <div class="p-2.5 rounded-2xl bg-cream border border-terracotta/35 shadow-2xs mb-2">
+                                <canvas id="upiQrCanvas" width="180" height="180" class="w-[148px] h-[148px] block"></canvas>
+                            </div>
+                            <button id="downloadQrBtn" type="button"
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cream border border-borderSoft text-[11px] font-medium text-espresso hover:bg-sandHighlight/70 active:scale-95 transition-all">
+                                <svg class="w-3.5 h-3.5 text-terracottaDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                <span id="downloadQrBtnLabel">Save QR to Scan in GPay / PhonePe</span>
+                            </button>
+                        </div>
+
+                        <div id="upiDetailsBox" class="pt-3 flex items-center justify-between gap-2 text-xs">
+                            <div class="truncate">
+                                <span id="playMethodLabel" class="text-taupe block text-[10px] uppercase tracking-wider">UPI ID</span>
+                                <span id="upiIdDisplay" class="font-semibold text-espresso select-all">paytm.s4ss730@pty</span>
+                            </div>
+                            <button id="copyUpiBtn" type="button"
+                                class="flex-shrink-0 px-3 py-1.5 rounded-lg bg-espresso text-cream text-[11px] font-medium hover:bg-[#3A2E27] active:scale-95 transition-all">
+                                <span id="copyUpiBtnLabel">Copy UPI ID</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button id="playConfirmBtn" type="button"
+                        class="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-espresso text-cream text-xs sm:text-sm font-medium hover:bg-[#3A2E27] active:scale-[0.98] transition-all shadow-sm mb-2 disabled:opacity-60">
+                        <span id="playConfirmBtnLabel">Open UPI App Directly (₹49)</span>
+                    </button>
+
+                    <button id="markPaidBtn" type="button"
+                        class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-creamCard text-espresso border border-borderSoft text-xs font-medium hover:bg-sandHighlight/60 active:scale-[0.98] transition-all mb-2.5">
+                        <span id="markPaidBtnLabel">I've Sent the Tip ✓</span>
+                    </button>
+
+                    <p id="playPreviewNote" class="text-[11px] text-center text-taupe/80 px-2 leading-relaxed">
+                        Verified Paytm Business Merchant UPI • Works smoothly in GPay, PhonePe & Paytm.
+                    </p>
+                </div>
+
+                <div id="supportThankYouView" class="hidden text-center py-4 px-2">
+                    <div class="w-14 h-14 rounded-full bg-sandHighlight border border-terracotta/40 flex items-center justify-center mx-auto mb-4 text-terracottaDark">
+                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                    <h3 id="thankYouTitle" class="text-base font-semibold text-espresso mb-2">Thank you for supporting Daily Wish!</h3>
+                    <p id="thankYouDesc" class="text-xs leading-relaxed text-taupe mb-5 max-w-[290px] mx-auto">
+                        Your kindness helps keep Daily Wish calm, simple, and completely ad-free for everyone.
+                    </p>
+                    <button id="thankYouDoneBtn" type="button"
+                        class="w-full max-w-[200px] py-3 px-5 rounded-xl bg-espresso text-cream text-xs font-medium hover:bg-[#3A2E27] active:scale-[0.98] transition-all">
+                        <span id="thankYouDoneLabel">Done</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="toast" class="pointer-events-none opacity-0 translate-y-2 transition-all duration-300 absolute bottom-24 left-1/2 -translate-x-1/2 z-40 bg-espresso text-cream text-xs font-medium px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap">
+            <span id="toastMessage">Copied!</span>
+        </div>
+
+    </main>
+
+    <script src="./wishes.js"></script>
+    <script src="./app.js"></script>
+</body>
+</html>

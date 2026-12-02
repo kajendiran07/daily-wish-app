@@ -1,0 +1,6 @@
+{
+  "appId": "com.kajendran.dailywish",
+  "appName": "Daily Wish",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
