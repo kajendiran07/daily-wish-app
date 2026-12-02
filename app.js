@@ -1987,8 +1987,7 @@ async function copyWishText() {
 // =========================================================================
 function buildUpiPaymentUri(amountStr) {
     const cleanId = (SUPPORT_UPI_ID || "").trim();
-    const txnRef = "DW" + Date.now();
-    return `upi://pay?pa=${encodeURIComponent(cleanId)}&pn=${encodeURIComponent(SUPPORT_PAYEE_NAME)}&tr=${txnRef}&tn=${encodeURIComponent("Daily Wish Support")}&am=${encodeURIComponent(amountStr)}&cu=INR`;
+    return `upi://pay?pa=${encodeURIComponent(cleanId)}&pn=${encodeURIComponent(SUPPORT_PAYEE_NAME)}&tn=${encodeURIComponent("Daily Wish Support")}&am=${encodeURIComponent(amountStr)}&cu=INR`;
 }
 
 function generateQrMatrix(text) {
